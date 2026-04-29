@@ -8,9 +8,10 @@ use App\Enums\CategoriaHabilidad;
 
 class Habilidad extends Model
 {
-    /** @use HasFactory<\Database\Factories\HabilidadFactory> */
     use HasFactory;
+
     protected $table = 'habilidades';
+
     protected $fillable = [
         'nombre',
         'categoria',
@@ -22,4 +23,11 @@ class Habilidad extends Model
         'categoria' => CategoriaHabilidad::class,
         'es_combate' => 'boolean',
     ];
+
+    public function investigadores()
+    {
+        return $this->belongsToMany(Investigador::class, 'habilidad_investigador')
+                    ->withPivot('valor_actual', 'marcada_para_experiencia')
+                    ->withTimestamps();
+    }
 }
